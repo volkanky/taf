@@ -1,8 +1,18 @@
-/* TAF Ecza Hakkımızda: platformun sağdaki İçerikler menüsü. */
+/* TAF Ecza kurumsal sayfaları: platformun sağdaki İçerikler menüsü. */
 (function () {
   'use strict';
 
-  if (!/^\/hakkimiz\/?$/i.test(window.location.pathname)) return;
+  const contentPaths = new Set([
+    '/hakkimiz', '/yardim',
+    '/content27/gizlilik-ve-cerez-politikasi',
+    '/content29/iade-ve-teslimat-kosullari',
+    '/content26/kisisel-verilerin-korunmasi',
+    '/content33/mesafeli-satis-sozlesmesi',
+    '/content32/sikca-sorulan-sorular',
+    '/content28/uyelik-sozlesmesi'
+  ]);
+  const currentPath = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  if (!contentPaths.has(currentPath)) return;
 
   const css = `
     body.taf-about-page .taf-about-shell{border:1px solid #eee1e3!important;border-radius:21px!important;background:#fff!important;box-shadow:0 18px 48px rgba(61,30,35,.055)!important}
@@ -39,12 +49,18 @@
 
   function init() {
     if (document.body.classList.contains('taf-about-page')) return;
-    const active = document.querySelector('a[data-content-id="22"]');
+    const active = Array.from(document.querySelectorAll('a[data-content-id]')).find(link => {
+      try {
+        return new URL(link.href, window.location.origin).pathname.replace(/\/+$/, '').toLowerCase() === currentPath;
+      } catch (_) {
+        return false;
+      }
+    });
     const list = active && active.closest('ul');
     const sidebar = list && list.parentElement;
     const heading = sidebar && sidebar.querySelector(':scope > .text-3xl');
     const layout = sidebar && sidebar.parentElement;
-    const main = layout && Array.from(layout.children).find(node => node !== sidebar && node.querySelector('.text-custom-50.text-lg'));
+    const main = layout && Array.from(layout.children).find(node => node !== sidebar && node.classList.contains('sm:w-3/4'));
     if (!active || !list || !sidebar || !heading || !layout || !main || heading.textContent.trim() !== 'İçerikler') return;
 
     const style = document.createElement('style');
