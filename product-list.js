@@ -5,6 +5,7 @@
   const CSS = `
     body.taf-product-list{--taf-red:#cf161e;--taf-ink:#273033;--taf-muted:#687275;--taf-line:#eee3e4;background:#faf8f8;color:var(--taf-ink);font-family:'Jost','Avenir Next',sans-serif}
     body.taf-product-list main{padding-bottom:32px}
+    body.taf-product-list .test1{display:none!important}
     body.taf-product-list .taf-list-heading{padding-top:24px!important;padding-bottom:20px!important;margin-top:0!important}
     body.taf-product-list .taf-list-heading-card{background:linear-gradient(110deg,#fff7f8,#fff)!important;border:1px solid #f0e3e5!important;border-radius:18px!important;box-shadow:none!important;padding:22px 26px!important}
     body.taf-product-list .taf-list-heading-card .text-2xl{font-size:clamp(24px,2.4vw,34px)!important;color:var(--taf-ink)!important;font-weight:700!important;letter-spacing:-.035em;line-height:1.15}
